@@ -1,1 +1,0 @@
-# rural-power-grid-optimizer
