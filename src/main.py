@@ -1,11 +1,20 @@
 from village import VILLAGE, build_edges
 from kruskal import kruskal
+from prim import prim
 
 edges = build_edges(VILLAGE)
-mst, total = kruskal(VILLAGE, edges)
 
-print(f"Possible wires: {len(edges)}")
-print(f"Wires chosen:   {len(mst)} (need {len(VILLAGE) - 1})")
-print(f"Total cost:     {total}")
-for cost, u, v in mst:
+k_mst, k_total = kruskal(VILLAGE, edges)
+p_mst, p_total = prim(VILLAGE, edges)
+
+print(f"Possible wires: {len(edges)}\n")
+
+print(f"Kruskal: {len(k_mst)} wires, total cost {k_total}")
+for cost, u, v in k_mst:
     print(f"  {u} - {v}: {cost}")
+
+print(f"\nPrim:    {len(p_mst)} wires, total cost {p_total}")
+for cost, u, v in p_mst:
+    print(f"  {u} - {v}: {cost}")
+
+print("\nSame total cost?", k_total == p_total)
