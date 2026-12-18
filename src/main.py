@@ -18,3 +18,9 @@ for cost, u, v in p_mst:
     print(f"  {u} - {v}: {cost}")
 
 print("\nSame total cost?", k_total == p_total)
+
+from analysis import failure_analysis, print_failure_report
+
+print("\n--- Edge failure analysis ---")
+report = failure_analysis(VILLAGE, edges, k_mst, k_total)
+print_failure_report(report)
